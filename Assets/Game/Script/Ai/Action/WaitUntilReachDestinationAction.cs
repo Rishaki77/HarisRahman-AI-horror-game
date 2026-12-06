@@ -1,6 +1,7 @@
 using System;
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.AI;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
 
@@ -17,6 +18,27 @@ public partial class WaitUntilReachDestinationAction : Action
 
     protected override Status OnUpdate()
     {
+        if (AI.Value == null)
+        {
+            return Status.Failure;
+        }
+
+        NavMeshAgent agent = AI.Value.NavMeshAgent;
+        if (agent == null)
+        {
+            return Status.Failure;
+        }
+
+        if (agent.pathPending)
+        {
+            return Status.Running;
+        }
+
+        if (agent.remainingDistance > agent.stoppingDistance + 0.5f)
+        {
+            return Status.Running;
+        }
+
         return Status.Success;
     }
 
@@ -24,4 +46,3 @@ public partial class WaitUntilReachDestinationAction : Action
     {
     }
 }
-
