@@ -23,11 +23,33 @@ public class Flashlight : MonoBehaviour
     // Property untuk menentukan apakah player 
     // memiliki flashlight di inventory atau tidak
     public bool HasFlashlight => _owner.Inventory.CheckItem("Flashlight_001");
+      // Mengubah function Awake menjadi Start 
+    // karena Anda akan memanggil reference ke object lain.
+    // Ini dilakukan untuk mencegah error, karena
+    // fi dalam function Start semua object telah dibuat.
+    private void Start()
+    {
+        // Pastikan flashlight mati di awal game
+        if (_light != null)
+        {
+            _light.enabled = false;
+        }
+        // Mengisi level batre dengan level batre di awal game
+        _batteryLevel = _initialBatteryLevel;
+        // Mengupdate UI battery level sesuai dengan jumlah level batre
+        // yang dimiliki player
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel,
+                                                           _initialBatteryLevel);
+    }
     public void RefillBatteryLevel()
-{
-    // Mengisi ulang batre dengan nilai awal
-    _batteryLevel = _initialBatteryLevel;
-}
+    {
+        // Mengisi ulang batre dengan nilai awal
+        _batteryLevel = _initialBatteryLevel;
+        // Mengupdate UI battery level sesuai dengan jumlah level batre
+        // yang dimiliki player
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel,
+                                                           _initialBatteryLevel);
+    }
  
     // Function untuk toggle flashlight
  public void UseFlashlight()
@@ -65,9 +87,9 @@ public class Flashlight : MonoBehaviour
     }
    private void UpdateBatteryLevel()
     {
-        // Memastikan component light ada 
+        // Memastikan player punya flashlight, component light ada,
         // dan sedang aktif (flashlight menyala)
-        if (_light != null && _light.enabled == true)
+        if (HasFlashlight == true && _light != null && _light.enabled == true)
         {
             // Mengecek apakah flashlight masih punya batre
             if (HasBattery == true)
@@ -83,6 +105,10 @@ public class Flashlight : MonoBehaviour
                 _batteryLevel = 0;
                 _light.enabled = false;
             }
+            // Mengupdate UI battery level sesuai dengan jumlah level batre
+            // yang dimiliki player
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel,
+                                                              _initialBatteryLevel);
         }
     }
  
@@ -91,5 +117,5 @@ public class Flashlight : MonoBehaviour
         // Mengubah rotasi flashlight dengan rotasi camera
         _light.transform.rotation = Camera.main.transform.rotation;
     }
-    
+  
 }

@@ -1,70 +1,131 @@
+using System.Collections;
 using UnityEngine;
-
+ 
 public class PlayerCharacterStamina : MonoBehaviour
 {
-    // Membuat variable untuk menentukan maksimum stamina player
-    [SerializeField]
-    private float _maxStamina = 100f;
-
-    // Membuat variable untuk menentukan jumlah stamina yang dibutuhkan untuk sprint per detik
-    [SerializeField]
-    private float _sprintStaminaCost = 20f;
-
-    // Membuat variable untuk menentukan nilai regenerasi stamina per detik
-    [SerializeField]
-    private float _staminaRegenValue = 20f;
-
-    // Menghitung stamina yang sedang dimiliki player character
-    private float _currentStamina;
-
-    // Membuat variable untuk reference ke object module PlayerCharacterMovement
+    // Membuat variable untuk reference 
+    // ke object module PlayerCharacterMovement
     [SerializeField]
     private PlayerCharacterMovement _characterMovement;
-
+    // Membuat variable untuk menentukan maksimum stamina player
+    [SerializeField]
+    private float _maxStamina = 100;
+    // Membuat variable untuk menentukan 
+    // jumlah stamina yang dibutuhkan untuk sprint
+    [SerializeField]
+    private float _sprintStaminaCost = 20;
+    // Membuat variable untuk menentukan nilai regenerasi stamina
+    [SerializeField]
+    private float _staminaRegenValue = 20;
+    // Variable untuk mendapatkan reference ke component AudioSource
+    [SerializeField]
+    private AudioSource _breathingAudio;
+ 
+    // Membuat menghitung stamina yang dimiliki player character
+    private float _currentStamina;
+    // Variable untuk menyimpan coroutine 
+    // menunggu StaminaUI dinonaktifkan
+    private Coroutine _stopRegenStaminaCoroutine;
+    // Variable untuk menyimpan status apakah 
+    // sedang menunggu StaminaUI dinonaktifkan
+    private bool _isWaitingRegenStamina;
+ 
     private void Awake()
     {
-        // Otomatis mengambil PlayerCharacterMovement jika berada di GameObject yang sama dan belum di-assign di Inspector
-        if (_characterMovement == null)
-        {
-            _characterMovement = GetComponent<PlayerCharacterMovement>();
-        }
-
-        // Di awal game stamina player diset menjadi maksimum
+        // Di awal gae stamina player diset menjadi maksimum
         _currentStamina = _maxStamina;
     }
-
-    public void CalculateStamina()
+  private void Start()
     {
-        // Mengecek apakah character sedang sprint atau tidak
-        if (_characterMovement.IsSprint)
-        {
-            // Jika sedang sprint, mengecek apakah stamina masih ada
-            if (_currentStamina > 0)
-            {
-                // Jika sedang sprint dan stamina masih ada, stamina akan dikurangi
-                // Dikalikan dengan Time.deltaTime karena function ini dipanggil oleh Update
-                _currentStamina -= _sprintStaminaCost * Time.deltaTime;
-            }
-            else
-            {
-                // Jika sedang sprint dan stamina habis, maka paksa player berhenti sprint
-                _characterMovement.SetSprint(false);
-            }
-        }
-        else
-        {
-            // Jika character tidak sedang sprint, tambahkan stamina dengan nilai regenerasi
-            // Dikalikan dengan Time.deltaTime karena function ini dipanggil oleh Update
-            _currentStamina += _staminaRegenValue * Time.deltaTime;
-        }
-
-        // Membatasi stamina player, minimum: 0, maksimum: maxStamina
-        _currentStamina = Mathf.Clamp(_currentStamina, 0, _maxStamina);
+        // Di awal game stamina player diset menjadi maksimum
+        _currentStamina = _maxStamina;
+        // Mengupdate stamina bar sesuai dengan jumlah stamina player
+        HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
     }
-
     private void Update()
     {
         // Menghitung stamina terus menerus sepanjang game
         CalculateStamina();
     }
+ 
+    public void CalculateStamina()
+    {
+        // Jika sedang sprint,
+        // Mengecek apakah character sedang sprint atau tidak
+        if (_characterMovement.IsSprint)
+        {
+            // Jika coroutine untuk menunggu menonaktifkan object StaminaUI
+            // sedang berjalan, maka hentikan coroutine
+            if (_stopRegenStaminaCoroutine != null)
+            {
+                StopCoroutine(_stopRegenStaminaCoroutine);
+                _stopRegenStaminaCoroutine = null;
+            }
+            // Mengubah status tidak sedang
+            // menunggu menonaktifkan object StaminaUI
+            _isWaitingRegenStamina = false;
+ 
+            // Mengecek apakah stamina masih ada
+            if (_currentStamina > 0)
+            {
+                // Jika sedang sprint dan stamina masih ada
+                // stamina akan dikurangi dengan jumlah stamina yang dibutuhkan.
+                // Dikalikan dengan Time.deltaTime karena 
+                // function ini akan dipanggil oleh function Update.
+                _currentStamina = _currentStamina - 
+                                  _sprintStaminaCost * Time.deltaTime;
+            }
+            else
+            {
+                // Jika sedang sprint dan stamina habis, 
+                // maka player berhenti sprint.
+                _characterMovement.SetSprint(false);
+            }
+        }
+        else
+        {
+            // Jika character tidak sedang sprint, dan stamina belum penuh 
+            if (_currentStamina < _maxStamina)
+            {
+                // maka tambahkan stamina dengan
+                // nilai regenerasi stamina.
+                // Dikalikan dengan Time.deltaTime karena 
+                // function ini akan dipanggil oleh function Update.
+                _currentStamina = _currentStamina + 
+                                  _staminaRegenValue * Time.deltaTime;
+            }
+            else if (_isWaitingRegenStamina == false)
+            {
+                // Jika stamina sudah penuh dan 
+                // tidak sedang menunggu menonaktifkan object StaminaUI
+                // Menjalankan coroutine StopRegenStaminaWait
+                _stopRegenStaminaCoroutine = StartCoroutine(StopRegenStaminaWait());
+                // Mengubah status menjadi sedang
+                // menunggu menonaktifkan object StaminaUI
+                _isWaitingRegenStamina = true;
+            }
+        }
+        // Membatasi stamina player, minimum: 0; maksimum: maximum stamina 
+        _currentStamina = Mathf.Clamp(_currentStamina, 0, _maxStamina);
+         // Mengupdate stamina bar sesuai dengan jumlah stamina player
+        HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+        // Mengubah volume breathing audio berdasarkan stamina player
+        // Stamina harus di normalisasi agar nilainya dari 0 - 1
+        // jadi stamina harus dibagi dengan maksimum stamina
+        // Semakin besar stamina maka volume semakin kecil
+        // Semakin kecil stamina maka volume semakin besar
+        if (_breathingAudio != null)
+        {
+            _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
+        }
+    }
+ 
+    private IEnumerator StopRegenStaminaWait()
+    {
+        // Menunggu 1 detik sebelum stamina UI disembunyika kembali
+        yield return new WaitForSeconds(1f);
+        // Menyembunyikan object Stamina UI
+        HUDManager.Instance.StaminaUI.SetVisible(false);
+    }
+    
 }

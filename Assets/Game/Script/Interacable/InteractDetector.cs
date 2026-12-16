@@ -78,10 +78,32 @@ public class InteractDetector : MonoBehaviour
                 IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
                 if (interactable != null)
                 {
-                    // Jika implementasi interface interactable
-                    // Maka masukkan object ke dalam variable _detectedInteractable
                     _detectedInteractable = interactable;
+                    // Jika implementasi interface interactable
+                    // Ganti text nama object menjadi nama object yang terdeteksi 
+                    HUDManager.Instance.InteractionInfoUI.
+                                        SetNameText(_detectedInteractable.Name);
+                    // Memunculkan object UI InteractionInfo 
+                    HUDManager.Instance.InteractionInfoUI.SetVisible(true);
+                    // Memunculkan object UI Crosshair
+                    HUDManager.Instance.CrosshairUI.SetHighlight(true);
                 }
+                else
+                {
+                    _detectedInteractable = null;
+                    HUDManager.Instance.InteractionInfoUI.SetVisible(false);
+                    // Menyembunyikan object UI Crosshair
+                    HUDManager.Instance.CrosshairUI.SetHighlight(false);
+                }
+            }
+            else
+            {
+                // Jika tidak ada object interactable yang terdeteksi
+                // menyembunyikan object UI InteractionInfo 
+                _detectedInteractable = null;
+                HUDManager.Instance.InteractionInfoUI.SetVisible(false);
+                // Menyembunyikan object UI Crosshair
+                HUDManager.Instance.CrosshairUI.SetHighlight(false);
             }
         }
     }
@@ -102,6 +124,10 @@ public class InteractDetector : MonoBehaviour
             _detectedInteractable = null;
             // Mengubah status menjadi sedang berinteraksi dengan object
             _isInteracting = true;
+            // menyembunyikan object UI InteractionInfo 
+            HUDManager.Instance.InteractionInfoUI.SetVisible(false);
+            // Menyembunyikan object UI Crosshair
+            HUDManager.Instance.CrosshairUI.SetHighlight(false);
         }
     }
  

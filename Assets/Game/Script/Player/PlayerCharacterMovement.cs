@@ -75,9 +75,15 @@ public class PlayerCharacterMovement : MonoBehaviour
 
     // Function untuk menentukan status apakah player sedang sprint
     // Function ini akan listen ke event OnSprintInput
-    public void SetSprint(bool isSprint)
+   public void SetSprint(bool isSprint)
     {
         _isSprint = isSprint;
+        // Jika player sedang berlari
+        if (isSprint == true)
+        {
+            // Maka munculkan StaminaUI
+            HUDManager.Instance.StaminaUI.SetVisible(true);
+        }
     }
 
     private void CalculateAcceleration()

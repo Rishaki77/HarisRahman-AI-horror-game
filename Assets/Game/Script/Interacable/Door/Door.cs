@@ -24,6 +24,9 @@ public class Door : MonoBehaviour, IInteractable
 
     public UnityEvent OnDoorOpen;
     public UnityEvent OnDoorClose;
+    // Membuat event yang akan dipanggil ketika mencoba
+    // membuka pintu yang terkunci
+    public UnityEvent OnOpenLockedDoor;
 
     // Untuk pengetesan klik kanan di Inspector (tanpa parameter)
     [ContextMenu("Test Toggle Door")]
@@ -52,6 +55,12 @@ public class Door : MonoBehaviour, IInteractable
                 _isLocked = false;
         
                 Open();
+            }
+            else
+            {
+                // Jika tidak punya kunci maka panggil event
+                // OnOpenLockedDoor
+                OnOpenLockedDoor?.Invoke();
             }
         }
         else

@@ -1,7 +1,10 @@
 using UnityEngine;
- 
+using UnityEngine.Events;
+
 public class PlayerCharacter : MonoBehaviour
 {
+    public UnityEvent OnDeath;
+
     [SerializeField]
     private PlayerCharacterMovement _movement;
     [SerializeField]
@@ -24,8 +27,9 @@ public class PlayerCharacter : MonoBehaviour
     public PlayerCharacterMovement Movement => _movement;
     public PlayerCharacterStamina Stamina => _stamina;
     public InventoryManager Inventory => _inventory;
-     public Flashlight Flashlight => _flashlight;
-     private void Awake()
+    public Flashlight Flashlight => _flashlight;
+
+    private void Awake()
     {
         // Ketika game dijalankan,
         // cursor mouse akan disembunyikan
@@ -33,10 +37,19 @@ public class PlayerCharacter : MonoBehaviour
         // cursor mouse akan dikunci di tengah layar
         Cursor.lockState = CursorLockMode.Locked;
     }
-     public bool IsHiding { get; private set; }
-      public void SetIsHiding(bool isHiding)
+
+    public bool IsHiding { get; private set; }
+    public bool IsDead { get; private set; }
+
+    public void SetIsHiding(bool isHiding)
     {
         IsHiding = isHiding;
-    }   
-    
+    }
+
+    public void Die()
+    {
+        if (IsDead) return;
+        IsDead = true;
+        OnDeath?.Invoke();
+    }
 }
