@@ -53,6 +53,7 @@ public class PlayerCharacter : MonoBehaviour
         var weapon = FindFirstObjectByType<PlayerWeaponController>();
         if (weapon != null && weapon.TryBlockHit(out bool parried))
         {
+            _stamina?.SpendStamina(10f);
             if (parried) return;
             amount *= 1f - weapon.BlockDamageReduction;
         }
@@ -64,6 +65,7 @@ public class PlayerCharacter : MonoBehaviour
         if (IsDead || amount <= 0f) return false;
         var weapon = FindFirstObjectByType<PlayerWeaponController>();
         if (weapon == null || !weapon.BreakBlock(1.25f)) return false;
+        _stamina?.SpendStamina(40f);
         ApplyDamage(amount);
         return true;
     }

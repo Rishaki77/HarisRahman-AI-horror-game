@@ -55,5 +55,9 @@ public sealed class PlayerHealthHUD : MonoBehaviour
         }
     }
 
-    private void ShowDamage(float amount) => flashTimer = flashDuration;
+    private void ShowDamage(float amount)
+    {
+        flashTimer = flashDuration;
+        RefreshHealth();
+    }
 }

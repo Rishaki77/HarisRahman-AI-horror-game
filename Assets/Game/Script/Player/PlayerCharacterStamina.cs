@@ -29,6 +29,7 @@ public class PlayerCharacterStamina : MonoBehaviour
     // Variable untuk menyimpan status apakah 
     // sedang menunggu StaminaUI dinonaktifkan
     private bool _isWaitingRegenStamina;
+    private bool _attackRecoveryPaused;
  
     private void Awake()
     {
@@ -82,6 +83,15 @@ public class PlayerCharacterStamina : MonoBehaviour
                 _characterMovement.SetSprint(false);
             }
         }
+        else if (_attackRecoveryPaused)
+        {
+            if (_stopRegenStaminaCoroutine != null)
+            {
+                StopCoroutine(_stopRegenStaminaCoroutine);
+                _stopRegenStaminaCoroutine = null;
+            }
+            _isWaitingRegenStamina = false;
+        }
         else
         {
             // Jika character tidak sedang sprint, dan stamina belum penuh 
@@ -117,6 +127,40 @@ public class PlayerCharacterStamina : MonoBehaviour
         if (_breathingAudio != null)
         {
             _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
+        }
+    }
+
+    public float CurrentStamina => _currentStamina;
+    public float MaxStamina => _maxStamina;
+
+    public void SetAttackRecoveryPaused(bool paused)
+    {
+        _attackRecoveryPaused = paused;
+        if (paused)
+        {
+            if (_stopRegenStaminaCoroutine != null)
+            {
+                StopCoroutine(_stopRegenStaminaCoroutine);
+                _stopRegenStaminaCoroutine = null;
+            }
+            _isWaitingRegenStamina = false;
+        }
+    }
+
+    public void SpendStamina(float amount)
+    {
+        if (amount <= 0f) return;
+        _currentStamina = Mathf.Max(0f, _currentStamina - amount);
+        if (_stopRegenStaminaCoroutine != null)
+        {
+            StopCoroutine(_stopRegenStaminaCoroutine);
+            _stopRegenStaminaCoroutine = null;
+        }
+        _isWaitingRegenStamina = false;
+        if (HUDManager.Instance != null && HUDManager.Instance.StaminaUI != null)
+        {
+            HUDManager.Instance.StaminaUI.SetVisible(true);
+            HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
         }
     }
  

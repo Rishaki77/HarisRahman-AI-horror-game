@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerCharacterMovement : MonoBehaviour
 {
@@ -85,18 +86,6 @@ public class PlayerCharacterMovement : MonoBehaviour
    public void SetSprint(bool isSprint)
     {
         _isSprint = isSprint;
-        if (isSprint && Enabled && !IsEvading && Time.time >= _nextEvadeTime && _movementDirection.sqrMagnitude > 0.04f)
-        {
-            Transform cameraTransform = Camera.main != null ? Camera.main.transform : transform;
-            Vector3 direction = cameraTransform.right * _movementDirection.x + cameraTransform.forward * _movementDirection.z;
-            direction.y = 0f;
-            if (direction.sqrMagnitude > 0.001f)
-            {
-                _evadeDirection = direction.normalized;
-                _evadeTimeRemaining = _evadeDuration;
-                _nextEvadeTime = Time.time + _evadeCooldown;
-            }
-        }
         // Jika player sedang berlari
         if (isSprint == true)
         {
@@ -216,6 +205,8 @@ public class PlayerCharacterMovement : MonoBehaviour
         ResetVelocityY();
 
         if (!Enabled) return;
+        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            TryEvade();
         if (IsEvading)
         {
             float step = Mathf.Min(Time.deltaTime, _evadeTimeRemaining);
@@ -228,6 +219,18 @@ public class PlayerCharacterMovement : MonoBehaviour
         CalculateAcceleration();
 
         Move();
+    }
+
+    private void TryEvade()
+    {
+        if (IsEvading || Time.time < _nextEvadeTime || _movementDirection.sqrMagnitude <= 0.04f) return;
+        Transform cameraTransform = Camera.main != null ? Camera.main.transform : transform;
+        Vector3 direction = cameraTransform.right * _movementDirection.x + cameraTransform.forward * _movementDirection.z;
+        direction.y = 0f;
+        if (direction.sqrMagnitude <= 0.001f) return;
+        _evadeDirection = direction.normalized;
+        _evadeTimeRemaining = _evadeDuration;
+        _nextEvadeTime = Time.time + _evadeCooldown;
     }
     
 }

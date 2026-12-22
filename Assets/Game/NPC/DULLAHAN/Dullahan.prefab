@@ -1440,7 +1440,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aae0cee86e46244f874e8e4795d3144, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DullahanStamina
-  maxStamina: 100
+  maxStamina: 500
   blockCost: 35
   recoveryPerSecond: 24
   recoveryToActRatio: 0.3

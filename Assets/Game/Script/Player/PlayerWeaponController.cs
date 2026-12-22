@@ -16,8 +16,12 @@ public sealed class PlayerWeaponController : MonoBehaviour
     [SerializeField, Min(0.05f)] private float parryWindow = 0.24f;
     [SerializeField] private LayerMask hitMask = ~0;
     [SerializeField] private Animator viewModelAnimator;
+    [SerializeField] private Animator meleeAnimator;
     [SerializeField] private GameObject pistolView;
     [SerializeField] private GameObject meleeView;
+    [SerializeField, Min(0.001f)] private float bulletTrailWidth = 0.018f;
+    [SerializeField, Min(0.01f)] private float bulletTrailDuration = 0.075f;
+    [SerializeField] private Color bulletTrailColor = new Color(1f, 0.78f, 0.28f, 1f);
     private WeaponMode currentWeapon;
     private float nextFireTime;
     private Coroutine motionRoutine;
@@ -26,6 +30,8 @@ public sealed class PlayerWeaponController : MonoBehaviour
     private bool blocking;
     private bool ownsPistol;
     private bool ownsMelee;
+    private bool useSecondMeleeSwing;
+    private static Material bulletTrailMaterial;
     private float blockStartedAt;
     private float blockBrokenUntil;
     public bool IsBlocking => blocking;
@@ -35,6 +41,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         currentWeapon = WeaponMode.None;
         if (aimCamera == null) aimCamera = GetComponentInChildren<Camera>();
         if (aimCamera == null) aimCamera = Camera.main;
+        if (meleeAnimator == null && meleeView != null) meleeAnimator = meleeView.GetComponentInChildren<Animator>(true);
         if (pistolView != null) pistolRestPosition = pistolView.transform.localPosition;
         if (meleeView != null) meleeRestRotation = meleeView.transform.localRotation;
         RefreshView();
@@ -42,6 +49,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
 
     private void Update()
     {
+        UpdateAttackStaminaRecovery();
         if (Keyboard.current != null)
         {
             if (Keyboard.current.digit1Key.wasPressedThisFrame && ownsPistol) { currentWeapon = WeaponMode.Pistol; RefreshView(); }
@@ -50,7 +58,9 @@ public sealed class PlayerWeaponController : MonoBehaviour
         bool shouldBlock = currentWeapon == WeaponMode.Melee && Time.time >= blockBrokenUntil && Mouse.current != null && Mouse.current.rightButton.isPressed;
         if (shouldBlock && !blocking) blockStartedAt = Time.time;
         blocking = shouldBlock;
-        if (meleeView != null && blocking)
+        if (meleeAnimator != null)
+            meleeAnimator.SetBool("Blocking", blocking && currentWeapon == WeaponMode.Melee);
+        else if (meleeView != null && blocking)
         {
             meleeView.transform.localPosition = pistolRestPosition + new Vector3(-0.08f, 0.04f, 0.02f);
             meleeView.transform.localRotation = Quaternion.Euler(-12f, 0f, -48f);
@@ -138,15 +148,74 @@ public sealed class PlayerWeaponController : MonoBehaviour
         nextFireTime = Time.time + pistolCooldown;
         AnimateWeapon(true);
         if (viewModelAnimator != null) viewModelAnimator.SetTrigger("Fire");
-        if (aimCamera == null || !Physics.Raycast(aimCamera.transform.position, aimCamera.transform.forward, out RaycastHit hit, pistolRange, hitMask)) return;
+        if (aimCamera == null) return;
+
+        Ray ray = new Ray(aimCamera.transform.position, aimCamera.transform.forward);
+        bool hitTarget = Physics.Raycast(ray, out RaycastHit hit, pistolRange, hitMask, QueryTriggerInteraction.Ignore);
+        Vector3 endPoint = hitTarget ? hit.point : ray.GetPoint(pistolRange);
+        Vector3 startPoint = pistolView != null
+            ? pistolView.transform.TransformPoint(new Vector3(0f, 0.02f, 0.2f))
+            : ray.GetPoint(0.25f);
+        StartCoroutine(ShowBulletTrail(startPoint, endPoint));
+
+        if (!hitTarget) return;
         var health = hit.collider.GetComponentInParent<DullahanHealth>();
         if (health != null) health.TakeDamage(pistolDamage);
+    }
+
+    private IEnumerator ShowBulletTrail(Vector3 startPoint, Vector3 endPoint)
+    {
+        if (bulletTrailMaterial == null)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null) shader = Shader.Find("Sprites/Default");
+            if (shader == null) yield break;
+            bulletTrailMaterial = new Material(shader) { name = "Runtime Pistol Trail" };
+        }
+
+        var trailObject = new GameObject("Pistol Bullet Trail");
+        var line = trailObject.AddComponent<LineRenderer>();
+        line.useWorldSpace = true;
+        line.positionCount = 2;
+        line.SetPosition(0, startPoint);
+        line.SetPosition(1, endPoint);
+        line.startWidth = bulletTrailWidth;
+        line.endWidth = bulletTrailWidth * 0.45f;
+        line.numCapVertices = 2;
+        line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        line.receiveShadows = false;
+        line.material = bulletTrailMaterial;
+        line.startColor = bulletTrailColor;
+        line.endColor = new Color(bulletTrailColor.r, bulletTrailColor.g, bulletTrailColor.b, 0.45f);
+
+        float elapsed = 0f;
+        while (elapsed < bulletTrailDuration)
+        {
+            elapsed += Time.deltaTime;
+            float alpha = 1f - Mathf.Clamp01(elapsed / bulletTrailDuration);
+            line.startColor = new Color(bulletTrailColor.r, bulletTrailColor.g, bulletTrailColor.b, alpha);
+            line.endColor = new Color(bulletTrailColor.r, bulletTrailColor.g, bulletTrailColor.b, alpha * 0.45f);
+            yield return null;
+        }
+
+        Destroy(trailObject);
     }
 
     private void SwingMelee()
     {
         nextFireTime = Time.time + meleeCooldown;
-        AnimateWeapon(false);
+        var player = FindFirstObjectByType<PlayerCharacter>();
+        if (player != null && player.Stamina != null)
+        {
+            player.Stamina.SpendStamina(20f);
+            player.Stamina.SetAttackRecoveryPaused(meleeAnimator != null);
+        }
+        if (meleeAnimator != null)
+        {
+            meleeAnimator.SetTrigger(useSecondMeleeSwing ? "SecondSwing" : "Swing");
+            useSecondMeleeSwing = !useSecondMeleeSwing;
+        }
+        else AnimateWeapon(false);
         if (viewModelAnimator != null) viewModelAnimator.SetTrigger("Swing");
         if (aimCamera == null) return;
         Vector3 origin = aimCamera.transform.position + aimCamera.transform.forward * meleeRange * 0.55f;
@@ -155,6 +224,24 @@ public sealed class PlayerWeaponController : MonoBehaviour
             var health = collider.GetComponentInParent<DullahanHealth>();
             if (health != null) { health.TakeDamage(meleeDamage); break; }
         }
+    }
+
+    private void UpdateAttackStaminaRecovery()
+    {
+        var player = FindFirstObjectByType<PlayerCharacter>();
+        if (player == null || player.Stamina == null) return;
+        bool attackAnimationActive = false;
+        if (currentWeapon == WeaponMode.Melee && meleeAnimator != null && meleeAnimator.isActiveAndEnabled)
+        {
+            AnimatorStateInfo current = meleeAnimator.GetCurrentAnimatorStateInfo(0);
+            attackAnimationActive = current.IsName("Swing") || current.IsName("SecondSlash");
+            if (meleeAnimator.IsInTransition(0))
+            {
+                AnimatorStateInfo next = meleeAnimator.GetNextAnimatorStateInfo(0);
+                attackAnimationActive |= next.IsName("Swing") || next.IsName("SecondSlash");
+            }
+        }
+        player.Stamina.SetAttackRecoveryPaused(attackAnimationActive);
     }
 
     private void AnimateWeapon(bool pistol)
