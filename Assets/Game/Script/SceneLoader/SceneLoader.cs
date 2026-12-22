@@ -6,6 +6,9 @@ public class SceneLoader : MonoBehaviour
     // Function untuk pindah ke scene lain 
     public void LoadScene(string scene)
     {
+        bool isMenuScene = scene == "MainMenu" || scene == "WinScreen" || scene == "LoseScreen";
+        Cursor.visible = isMenuScene;
+        Cursor.lockState = isMenuScene ? CursorLockMode.None : CursorLockMode.Locked;
         // Membuka scene dengan nama yang 
         // ditentukan melalui parameter
         SceneManager.LoadScene(scene);

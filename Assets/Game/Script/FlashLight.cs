@@ -40,6 +40,7 @@ public class Flashlight : MonoBehaviour
         // yang dimiliki player
         HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel,
                                                            _initialBatteryLevel);
+        HUDManager.Instance.BatteryLevelUI.SetVisibility(false);
     }
     public void RefillBatteryLevel()
     {
@@ -71,6 +72,8 @@ public class Flashlight : MonoBehaviour
                 // Matikan flashlight
                 _light.enabled = false;
             }
+
+            HUDManager.Instance.BatteryLevelUI.SetVisibility(_light.enabled);
         }
     }
     private void Awake()
@@ -109,6 +112,7 @@ public class Flashlight : MonoBehaviour
             // yang dimiliki player
             HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel,
                                                               _initialBatteryLevel);
+            HUDManager.Instance.BatteryLevelUI.SetVisibility(_light.enabled);
         }
     }
  

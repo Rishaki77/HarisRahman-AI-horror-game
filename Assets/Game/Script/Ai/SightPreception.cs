@@ -23,6 +23,7 @@ public class SightPerception : MonoBehaviour
     // Property untuk menyimpan status
     // apakah AI bisa melihat target 
     public bool CanSeePlayer { get; private set; }
+    public void SetTarget(Transform target) => _target = target;
     // Property untuk menyimpan posisi terakhir 
     // target ketika terlihat
     public Vector3 LastSeenPosition { get; private set; }

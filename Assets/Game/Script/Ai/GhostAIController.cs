@@ -20,6 +20,8 @@ public class GhostAIController : MonoBehaviour
     // Variable untuk reference ke sistem Sight Perception
     [SerializeField]
     private SightPerception _sightPerception;
+    [SerializeField]
+    private bool _allowDespawn = true;
  
     // Property untuk mendapatkan nilai variable _behaviorGraphAgent
     public BehaviorGraphAgent BehaviorGraphAgent => _behaviorGraphAgent;
@@ -29,8 +31,11 @@ public class GhostAIController : MonoBehaviour
     public PlayerCharacter Target => _target;
     // Property untuk mendapatkan nilai variable _sightPerception
     public SightPerception SightPerception => _sightPerception;
+    public void SetAllowDespawn(bool allow) => _allowDespawn = allow;
+    public void SetTarget(PlayerCharacter target) => _target = target;
     public void Despawn()
     {
+        if (!_allowDespawn) return;
         // Menjalankan coroutine, untuk menunggu sampai akhir frame
         // baru me-nonaktifkan AI
         StartCoroutine(DespawnAfterEndOfFrame());

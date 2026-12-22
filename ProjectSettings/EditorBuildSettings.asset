@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Game/Scenes/MainMenu.unity
     guid: ab001deb21894d34dafa51c2f821a018
   - enabled: 1
-    path: Assets/Game/Scenes/HauntedHouse-Testing.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Game/Scenes/HauntedHouse.unity
+    guid: 62c3f17dac5653148ac3bf887bc7cfa7
   - enabled: 1
     path: Assets/Game/Scenes/LoseScreen.unity
     guid: c9d3a71785eed4148a4d449f603c32ed

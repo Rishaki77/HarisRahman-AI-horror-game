@@ -22,6 +22,13 @@ public class PlayerCharacterMovement : MonoBehaviour
 
     // Membuat variable untuk menyimpan status apakah player sedang sprint
     private bool _isSprint;
+    [SerializeField, Min(1f)] private float _evadeSpeed = 8f;
+    [SerializeField, Min(0.05f)] private float _evadeDuration = 0.22f;
+    [SerializeField, Min(0.1f)] private float _evadeCooldown = 0.65f;
+    private Vector3 _evadeDirection;
+    private float _evadeTimeRemaining;
+    private float _nextEvadeTime;
+    public bool IsEvading => _evadeTimeRemaining > 0f;
 
     // Property IsSprint untuk mengakses variable _isSprint dari luar class
     public bool IsSprint => _isSprint;
@@ -78,6 +85,18 @@ public class PlayerCharacterMovement : MonoBehaviour
    public void SetSprint(bool isSprint)
     {
         _isSprint = isSprint;
+        if (isSprint && Enabled && !IsEvading && Time.time >= _nextEvadeTime && _movementDirection.sqrMagnitude > 0.04f)
+        {
+            Transform cameraTransform = Camera.main != null ? Camera.main.transform : transform;
+            Vector3 direction = cameraTransform.right * _movementDirection.x + cameraTransform.forward * _movementDirection.z;
+            direction.y = 0f;
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                _evadeDirection = direction.normalized;
+                _evadeTimeRemaining = _evadeDuration;
+                _nextEvadeTime = Time.time + _evadeCooldown;
+            }
+        }
         // Jika player sedang berlari
         if (isSprint == true)
         {
@@ -194,10 +213,19 @@ public class PlayerCharacterMovement : MonoBehaviour
     private void Update()
     {
         CheckIsGrounded();
+        ResetVelocityY();
+
+        if (!Enabled) return;
+        if (IsEvading)
+        {
+            float step = Mathf.Min(Time.deltaTime, _evadeTimeRemaining);
+            _evadeTimeRemaining -= step;
+            _velocityY += Physics.gravity.y * _gravityScale * step;
+            _characterController.Move((_evadeDirection * _evadeSpeed + Vector3.up * _velocityY) * step);
+            return;
+        }
 
         CalculateAcceleration();
-
-        ResetVelocityY();
 
         Move();
     }
