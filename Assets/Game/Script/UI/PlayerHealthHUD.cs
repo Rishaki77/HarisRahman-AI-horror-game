@@ -15,11 +15,16 @@ public sealed class PlayerHealthHUD : MonoBehaviour
     private DullahanHealth boss;
     private float flashTimer;
 
+    private void Awake()
+    {
+        if (bossPanel != null) bossPanel.SetActive(false);
+    }
+
     private void Start()
     {
         player = FindFirstObjectByType<PlayerCharacter>();
         if (player != null) player.OnDamaged.AddListener(ShowDamage);
-        boss = FindFirstObjectByType<DullahanHealth>();
+        BindBoss();
         RefreshHealth();
     }
 
@@ -45,8 +50,7 @@ public sealed class PlayerHealthHUD : MonoBehaviour
         float ratio = player.MaxHealth <= 0f ? 0f : player.CurrentHealth / player.MaxHealth;
         if (healthFill != null) healthFill.fillAmount = ratio;
         if (healthLabel != null) healthLabel.text = "VITALS  " + Mathf.CeilToInt(player.CurrentHealth) + " / " + Mathf.CeilToInt(player.MaxHealth);
-        if (boss == null) boss = FindFirstObjectByType<DullahanHealth>();
-        if (bossPanel != null) bossPanel.SetActive(boss != null);
+        if (boss == null) BindBoss();
         if (boss != null)
         {
             float bossRatio = boss.MaxHealth <= 0f ? 0f : boss.CurrentHealth / boss.MaxHealth;
@@ -60,4 +64,12 @@ public sealed class PlayerHealthHUD : MonoBehaviour
         flashTimer = flashDuration;
         RefreshHealth();
     }
+
+    private void BindBoss()
+    {
+        var foundBoss = FindFirstObjectByType<DullahanHealth>();
+        if (foundBoss == boss) return;
+        boss = foundBoss;
+    }
+
 }

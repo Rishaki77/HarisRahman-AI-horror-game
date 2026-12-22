@@ -24538,6 +24538,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1436623024569049422, guid: c58a7f9372ba22d47b161631d626d84d, type: 3}
+      propertyPath: weapon
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5205248603778756863, guid: c58a7f9372ba22d47b161631d626d84d, type: 3}
       propertyPath: m_Name
       value: MeleePickup (1)
@@ -31452,7 +31456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthHUD
   healthFill: {fileID: 851367962}
-  healthLabel: {fileID: 412638844}
+  healthLabel: {fileID: 0}
   damageFlash: {fileID: 632172333}
   bossPanel: {fileID: 814505621}
   bossHealthFill: {fileID: 321166432}
@@ -31845,12 +31849,16 @@ PrefabInstance:
       value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 1.22366e-40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_BoundingSphereOverride.y
       value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: NaN
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6107979918083717061, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -32837,143 +32845,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &412638842
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 412638843}
-  - component: {fileID: 412638845}
-  - component: {fileID: 412638844}
-  m_Layer: 0
-  m_Name: Player Health Label
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &412638843
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 412638842}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1093731495}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -2}
-  m_SizeDelta: {x: -16, y: 20}
-  m_Pivot: {x: 0.5, y: 1}
---- !u!114 &412638844
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 412638842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: VITALS  100 / 100
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d1be2abd0b601a44b80c36827dd69be1, type: 2}
-  m_sharedMaterial: {fileID: 7546630845482725407, guid: d1be2abd0b601a44b80c36827dd69be1, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4290632685
-  m_fontColor: {r: 0.93, g: 0.86, b: 0.74, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 15
-  m_fontSizeBase: 15
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &412638845
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 412638842}
-  m_CullTransparentMesh: 1
 --- !u!43 &420130530
 Mesh:
   m_ObjectHideFlags: 0
@@ -68384,6 +68255,22 @@ PrefabInstance:
       propertyPath: m_Intensity
       value: 1.58
       objectReference: {fileID: 0}
+    - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1.83776e-40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 4.163252e-25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 2.75568e-40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 2.7380053e-20
+      objectReference: {fileID: 0}
     - target: {fileID: 6107979918083717061, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.922
@@ -71219,19 +71106,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_BoundingSphereOverride.w
-      value: 4.501159e-32
+      value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 3.85e-43
+      value: 1.16267e-40
       objectReference: {fileID: 0}
     - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: -9.092606e-16
+      value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: 2556924439274494605, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: 1.307974e+9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6107979918083717061, guid: d7561889ed225f440abef01860a852b6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -74046,6 +73933,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4200294258573475062, guid: 3fd2489dcb6a5d84a9e879c1da338933, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: -3.6893497e+19
+      objectReference: {fileID: 0}
+    - target: {fileID: 4200294258573475062, guid: 3fd2489dcb6a5d84a9e879c1da338933, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 3.945137e-39
+      objectReference: {fileID: 0}
     - target: {fileID: 5394577084126399205, guid: 3fd2489dcb6a5d84a9e879c1da338933, type: 3}
       propertyPath: m_Name
       value: light_desk
@@ -87648,6 +87543,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candles
       objectReference: {fileID: 0}
+    - target: {fileID: 8833818365539133305, guid: 4d617a9d1aaf04b469fbe486a8a40929, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 6.0783e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833818365539133305, guid: 4d617a9d1aaf04b469fbe486a8a40929, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 6.01e-43
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -88985,7 +88888,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 851367961}
-  - {fileID: 412638843}
   m_Father: {fileID: 355642589}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -107289,7 +107191,7 @@ MonoBehaviour:
   version: 2
   globalVolume: 0
   mode: 1
-  size: {x: 22.4682, y: 13.020052, z: 45.648003}
+  size: {x: 22.468199, y: 13.020052, z: 45.647995}
   overrideRendererFilters: 0
   minRendererVolumeSize: 0.1
   objectLayerMask:
@@ -107298,25 +107200,25 @@ MonoBehaviour:
   lowestSubdivLevelOverride: 0
   highestSubdivLevelOverride: 3
   overridesSubdivLevels: 1
-  mightNeedRebaking: 1
+  mightNeedRebaking: 0
   cachedTransform:
     e00: 1
     e01: 0
     e02: 0
-    e03: -3
+    e03: -4.7340994
     e10: 0
     e11: 1
     e12: 0
-    e13: -3.0500002
+    e13: -2.0899734
     e20: 0
     e21: 0
     e22: 1
-    e23: -19
+    e23: -34.323997
     e30: 0
     e31: 0
     e32: 0
     e33: 1
-  cachedHashCode: -1517050419
+  cachedHashCode: 1447570914
   fillEmptySpaces: 0
 --- !u!4 &1601915326
 Transform:
@@ -107327,7 +107229,7 @@ Transform:
   m_GameObject: {fileID: 1601915324}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.7341003, y: 2.0899734, z: 34.324}
+  m_LocalPosition: {x: 4.7340994, y: 2.0899734, z: 34.323997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -108427,7 +108329,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 4.135903e-25, w: 7.1999365e-37}
+  m_BoundingSphereOverride: {x: 0, y: 7.863442e-39, z: 0, w: -3.6893695e+19}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -145228,6 +145130,22 @@ PrefabInstance:
     - target: {fileID: 3302775742622447269, guid: 4d617a9d1aaf04b469fbe486a8a40929, type: 3}
       propertyPath: m_Name
       value: Candles (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833818365539133305, guid: 4d617a9d1aaf04b469fbe486a8a40929, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 3.67342e-40
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833818365539133305, guid: 4d617a9d1aaf04b469fbe486a8a40929, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 9.1835e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833818365539133305, guid: 4d617a9d1aaf04b469fbe486a8a40929, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 1.4785518e-38
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833818365539133305, guid: 4d617a9d1aaf04b469fbe486a8a40929, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 6.332976e-37
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
