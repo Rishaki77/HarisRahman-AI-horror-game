@@ -163,6 +163,14 @@ public class PlayerCharacterStamina : MonoBehaviour
             HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
         }
     }
+
+    public bool TrySpendStamina(float amount)
+    {
+        if (amount <= 0f) return true;
+        if (_currentStamina < amount) return false;
+        SpendStamina(amount);
+        return true;
+    }
  
     private IEnumerator StopRegenStaminaWait()
     {

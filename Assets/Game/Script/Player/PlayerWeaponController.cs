@@ -203,13 +203,10 @@ public sealed class PlayerWeaponController : MonoBehaviour
 
     private void SwingMelee()
     {
-        nextFireTime = Time.time + meleeCooldown;
         var player = FindFirstObjectByType<PlayerCharacter>();
-        if (player != null && player.Stamina != null)
-        {
-            player.Stamina.SpendStamina(20f);
-            player.Stamina.SetAttackRecoveryPaused(meleeAnimator != null);
-        }
+        if (player == null || player.Stamina == null || !player.Stamina.TrySpendStamina(20f)) return;
+        nextFireTime = Time.time + meleeCooldown;
+        player.Stamina.SetAttackRecoveryPaused(meleeAnimator != null);
         if (meleeAnimator != null)
         {
             meleeAnimator.SetTrigger(useSecondMeleeSwing ? "SecondSwing" : "Swing");

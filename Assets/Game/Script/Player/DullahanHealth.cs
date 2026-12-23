@@ -16,6 +16,7 @@ public sealed class DullahanHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (GetComponent<DullahanRagdoll>() == null) gameObject.AddComponent<DullahanRagdoll>();
     }
 
     public void TakeDamage(float amount)
@@ -34,13 +35,9 @@ public sealed class DullahanHealth : MonoBehaviour
         if (graph != null) graph.enabled = false;
         var lookAt = GetComponentInChildren<DullahanLookAtIK>();
         if (lookAt != null) lookAt.enabled = false;
-        var body = GetComponent<Rigidbody>();
-        if (body == null) body = gameObject.AddComponent<Rigidbody>();
-        body.isKinematic = false;
-        body.useGravity = true;
-        body.mass = 80f;
-        body.interpolation = RigidbodyInterpolation.Interpolate;
-        if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Dead");
+        var ragdoll = GetComponent<DullahanRagdoll>();
+        if (ragdoll != null) ragdoll.EnableRagdoll();
+        else if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Dead");
         OnDeath?.Invoke();
     }
 }
